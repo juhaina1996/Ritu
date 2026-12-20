@@ -36,7 +36,18 @@ export default function ScheduleCall() {
     { value: "evening", label: "Evening (After 6pm)" },
   ];
 
-  const [date, setDate] = useState(new Date());
+  // Sundays are not selectable, so fall back to Monday when today is a Sunday
+  const getInitialDate = () => {
+    const now = new Date();
+    if (now.getDay() === 0) {
+      const monday = new Date(now);
+      monday.setDate(now.getDate() + 1);
+      return monday;
+    }
+    return now;
+  };
+
+  const [date, setDate] = useState(getInitialDate());
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -178,7 +189,7 @@ export default function ScheduleCall() {
           termsAccepted: false,
           captchaToken: null,
         });
-        setDate(new Date());
+        setDate(getInitialDate());
       } 
     } catch (error) {
       console.error("Error:", error);
@@ -483,6 +494,9 @@ export default function ScheduleCall() {
                 onChange={setDate}
                 value={date}
                 className="custom-calendar"
+                tileDisabled={({ date: tileDate }) =>
+                  tileDate.getDay() === 0
+                }
               />
             </div>
 
