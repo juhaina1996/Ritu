@@ -497,6 +497,18 @@ export default function ScheduleCall() {
                 tileDisabled={({ date: tileDate }) =>
                   tileDate.getDay() === 0
                 }
+                tileClassName={({ date: tileDate }) =>
+                  tileDate.getDay() === 0 ? "calendar-sunday" : null
+                }
+                tileContent={({ date: tileDate }) =>
+                  tileDate.getDay() === 0 ? (
+                    <span
+                      className="sunday-hover-block"
+                      title="Sundays are not available"
+                      aria-hidden="true"
+                    />
+                  ) : null
+                }
               />
             </div>
 
